@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar OT &amp; IIoT, por Breno Carneiro — 14 de dezembro de 2026</title>
+<meta name="description" content="Revista semanal sobre OT, IIoT e cibersegurança industrial: lançamentos, segurança e eventos na Península Ibérica e na Europa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --page:#EFEEEA; --paper:#FFFFFF; --ink:#1B1B19; --ink-2:#45443F; --ink-3:#6C6B65;
+  --rule:#DCDBD5; --rule-2:#C9C8C1;
+  --gold:#B59A58; --gold-ink:#7A6535; --gold-wash:#F5F0E3;
+  --crit:#B4442F; --crit-wash:#F7E7E3; --ok:#4F7A4A; --ok-wash:#E9F0E7; --neutral-wash:#ECECE8;
+  --band:#1B1B19; --band-ink:#F2F1EC; --band-ink-2:#B9B8B1;
+  --display:'Archivo','Arial Narrow',Arial,sans-serif;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --measure:40rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --page:#141413; --paper:#1D1D1B; --ink:#EDECE6; --ink-2:#C8C7C0; --ink-3:#9B9A93;
+    --rule:#33332F; --rule-2:#45453F;
+    --gold:#CBAF6B; --gold-ink:#D9C084; --gold-wash:#28241A;
+    --crit:#E58572; --crit-wash:#36201B; --ok:#93BE8B; --ok-wash:#1E2A1D; --neutral-wash:#26262330;
+    --band:#0D0D0C; --band-ink:#EDECE6; --band-ink-2:#A3A29B;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#141413; --paper:#1D1D1B; --ink:#EDECE6; --ink-2:#C8C7C0; --ink-3:#9B9A93;
+  --rule:#33332F; --rule-2:#45453F;
+  --gold:#CBAF6B; --gold-ink:#D9C084; --gold-wash:#28241A;
+  --crit:#E58572; --crit-wash:#36201B; --ok:#93BE8B; --ok-wash:#1E2A1D; --neutral-wash:#26262330;
+  --band:#0D0D0C; --band-ink:#EDECE6; --band-ink-2:#A3A29B;
+}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--serif);font-size:1.125rem;line-height:1.66;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+.sans{font-family:var(--display)}
+
+/* Sticky bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--paper)}
+.bar .wrap{display:flex;align-items:center;gap:1.5rem;height:56px}
+.bar .mark{font-family:var(--display);font-weight:800;font-stretch:112%;letter-spacing:.02em;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.bar .mark span{color:var(--gold-ink)}
+.bar nav{display:flex;gap:.25rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{font-family:var(--display);font-size:.85rem;font-weight:600;text-decoration:none;color:var(--ink-2);padding:.4rem .7rem;border-radius:999px;white-space:nowrap}
+.bar nav a:hover{background:var(--neutral-wash);color:var(--ink)}
+.bar nav a.on{background:var(--ink);color:var(--paper)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--gold)}
+
+/* Cover */
+.cover{background:var(--paper);border-bottom:1px solid var(--rule)}
+.cover .wrap{padding-top:4rem;padding-bottom:3.5rem;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(16rem,1fr);gap:3rem;align-items:end}
+.kick{font-family:var(--display);font-size:.9rem;font-weight:600;color:var(--ink-3);margin:0 0 1.5rem}
+.kick b{color:var(--ink);font-weight:800}
+.title{font-family:var(--display);font-weight:900;font-stretch:125%;font-size:clamp(3.5rem,8vw,8rem);white-space:nowrap;line-height:.82;letter-spacing:-.03em;margin:0}
+.title-sub{font-family:var(--display);font-weight:700;font-stretch:125%;font-size:clamp(1.4rem,3.6vw,2.6rem);letter-spacing:-.01em;margin:.6rem 0 0;color:var(--ink-2)}
+.title-sub em{font-style:normal;color:var(--gold-ink)}
+.dek{max-width:34rem;font-size:1.25rem;line-height:1.5;color:var(--ink-2);margin:1.75rem 0 0}
+.facts{border-top:4px solid var(--ink);padding-top:1rem;font-family:var(--display);display:grid;gap:1rem}
+.facts div{display:grid;grid-template-columns:7.5rem 1fr;gap:.75rem;border-bottom:1px solid var(--rule);padding-bottom:.85rem}
+.facts dt{font-size:.82rem;font-weight:600;color:var(--ink-3);margin:0}
+.facts dd{margin:0;font-weight:700;font-size:1rem}
+
+/* Three minutes */
+.brief{padding:3rem 0 1rem}
+.brief h2{font-family:var(--display);font-weight:800;font-stretch:110%;font-size:1.05rem;margin:0 0 1.25rem;color:var(--ink-2)}
+.brief ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.brief li{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:1.4rem 1.4rem 1.3rem;display:flex;flex-direction:column;gap:.6rem}
+.brief li .n{font-family:var(--display);font-weight:900;font-stretch:125%;font-size:2rem;line-height:1;color:var(--gold)}
+.brief li p{margin:0;font-size:1.05rem;line-height:1.5}
+.brief li a{font-family:var(--display);font-size:.85rem;font-weight:700;color:var(--gold-ink);text-decoration:none;margin-top:auto}
+.brief li a:hover{text-decoration:underline}
+.brief li.alert{border-top:4px solid var(--crit)}
+
+/* Parts index */
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:1rem 0 3rem}
+.parts a{display:block;text-decoration:none;border-top:2px solid var(--ink);padding:1rem 0 0}
+.parts .pn{font-family:var(--display);font-weight:900;font-stretch:125%;font-size:3rem;line-height:1;color:var(--gold)}
+.parts .pt{font-family:var(--display);font-weight:800;font-size:1.3rem;margin:.35rem 0 .2rem}
+.parts .pd{color:var(--ink-3);font-size:1rem;margin:0}
+.parts a:hover .pt{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+
+/* Part opener */
+.opener{background:var(--band);color:var(--band-ink);margin:2rem 0 0}
+.opener .wrap{padding-top:3.5rem;padding-bottom:3rem;display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:end}
+.opener .big{font-family:var(--display);font-weight:900;font-stretch:125%;font-size:clamp(5rem,14vw,9rem);line-height:.8;color:var(--gold)}
+.opener h2{font-family:var(--display);font-weight:900;font-stretch:118%;font-size:clamp(2rem,5vw,3.4rem);line-height:1;letter-spacing:-.02em;margin:0 0 .75rem}
+.opener p{margin:0;max-width:38rem;color:var(--band-ink-2);font-size:1.15rem}
+
+/* Articles */
+.stack{padding:2.5rem 0 1rem;display:grid;gap:1.75rem}
+.story{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:2.5rem;display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:2.5rem}
+.story.solo{grid-template-columns:minmax(0,1fr)}
+.story.lead{border-top:6px solid var(--crit)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.1rem;font-family:var(--display)}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;padding:.3rem .6rem;border-radius:4px;border:1px solid var(--rule-2);color:var(--ink-2)}
+.tag.dark{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tag.crit{color:var(--crit);border-color:var(--crit);background:var(--crit-wash)}
+.tag.high{background:var(--gold);border-color:var(--gold);color:#1B1B19}
+.tag.mod{color:var(--gold-ink);border-color:var(--gold)}
+.tag.info{color:var(--ink);border-color:var(--ink)}
+.story h3{font-family:var(--display);font-weight:800;font-stretch:106%;font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 .55rem}
+.story.lead h3{font-size:clamp(1.9rem,4.4vw,2.9rem)}
+.meta{font-family:var(--display);font-size:.88rem;color:var(--ink-3);margin:0 0 1.75rem}
+.meta i{font-style:normal;color:var(--ink-2)}
+.body{max-width:var(--measure)}
+.body h4{font-family:var(--display);font-size:.95rem;font-weight:800;color:var(--gold-ink);margin:1.6rem 0 .35rem}
+.body h4:first-child{margin-top:0}
+.body p{margin:0 0 .9rem}
+.explain{background:var(--page);border-radius:8px;padding:1.1rem 1.3rem;margin:1.4rem 0}
+.explain h4{color:var(--ink-2);margin-top:0}
+.explain p:last-child{margin-bottom:0}
+.verify{border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:1.1rem 1.3rem;margin:1.4rem 0 0}
+.verify h4{margin-top:0}
+.verify p:last-child{margin-bottom:0}
+.c{font-family:var(--display);font-size:.74rem;font-weight:700;color:var(--ink-3);white-space:nowrap}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--neutral-wash);padding:.05em .3em;border-radius:3px}
+
+.side{font-family:var(--display);font-size:.9rem;border-left:1px solid var(--rule);padding-left:1.5rem;align-self:start;position:sticky;top:80px}
+.side h5{font-size:.78rem;font-weight:800;letter-spacing:.06em;color:var(--ink-3);margin:0 0 .75rem}
+.side dl{margin:0 0 1.5rem;display:grid;gap:.7rem}
+.side dt{font-size:.75rem;font-weight:700;color:var(--ink-3)}
+.side dd{margin:.1rem 0 0;font-weight:600;color:var(--ink);line-height:1.35}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.links a{display:block;text-decoration:none;border:1px solid var(--rule-2);border-bottom:3px solid var(--gold);border-radius:6px;padding:.55rem .75rem;font-weight:700;line-height:1.3;min-height:40px}
+.links a:hover{border-color:var(--ink);border-bottom-color:var(--gold)}
+.links a small{display:block;font-weight:500;color:var(--ink-3);font-size:.78rem;margin-top:.15rem}
+
+/* Tracker */
+.section-h{font-family:var(--display);font-weight:900;font-stretch:115%;font-size:1.8rem;letter-spacing:-.015em;margin:3rem 0 .4rem}
+.section-d{color:var(--ink-3);margin:0 0 1.25rem;max-width:42rem}
+.tracker{background:var(--paper);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.tracker .row{display:grid;grid-template-columns:13rem 9rem 1fr;gap:1.5rem;padding:1.2rem 1.5rem;border-top:1px solid var(--rule);align-items:baseline}
+.tracker .row:first-child{border-top:0}
+.tracker .row.head{background:var(--page);font-family:var(--display);font-size:.78rem;font-weight:800;color:var(--ink-3);padding:.75rem 1.5rem}
+.tracker .case{font-family:var(--display);font-weight:800}
+.tracker .st{font-family:var(--display);font-size:.8rem;font-weight:800}
+.st.up{color:var(--crit)} .st.same{color:var(--gold-ink)} .st.down{color:var(--ok)}
+.tracker p{margin:0}
+
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.mini article{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:1.6rem}
+.mini h4{font-family:var(--display);font-weight:800;font-size:1.2rem;margin:0 0 .5rem}
+.mini p{margin:0 0 .8rem}
+.mini .links{margin-top:.5rem}
+
+/* Events */
+.ev-group{margin:2.5rem 0 0}
+.ev-group h3{font-family:var(--display);font-weight:900;font-stretch:115%;font-size:1.8rem;margin:0 0 .3rem;letter-spacing:-.015em}
+.ev-group > p{color:var(--ink-3);margin:0 0 1.25rem;max-width:42rem}
+.events{display:grid;gap:1rem}
+.event{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 11rem;background:var(--paper);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.event.near{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.date{background:var(--band);color:var(--band-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem .5rem;font-family:var(--display);text-align:center;border-right:4px solid var(--gold)}
+.date .m{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--gold)}
+.date .d{font-size:2.4rem;font-weight:900;font-stretch:110%;line-height:1;margin:.15rem 0}
+.date .to{font-size:.78rem;opacity:.75}
+.date .fmt{margin-top:.5rem;font-size:.62rem;font-weight:800;letter-spacing:.08em;border:1px solid currentColor;padding:.15rem .4rem;border-radius:3px;opacity:.85}
+.ev-body{padding:1.25rem 1.5rem}
+.star{display:inline-block;font-family:var(--display);font-size:.7rem;font-weight:800;letter-spacing:.05em;background:var(--gold);color:#1B1B19;padding:.2rem .5rem;border-radius:3px;margin-bottom:.5rem}
+.now{display:inline-block;font-family:var(--display);font-size:.7rem;font-weight:800;letter-spacing:.05em;background:var(--crit-wash);color:var(--crit);padding:.2rem .5rem;border-radius:3px;margin:0 0 .5rem .35rem}
+.ev-body h4{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1.2;margin:0}
+.ev-body .where{font-family:var(--display);font-size:.88rem;color:var(--ink-3);margin:.2rem 0 .8rem}
+.ev-facts{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;font-family:var(--display);font-size:.82rem;margin:0 0 .7rem}
+.ev-facts span{color:var(--ink-3)}
+.ev-facts b{font-weight:700;color:var(--ink)}
+.ev-body p{margin:0;font-size:1rem;line-height:1.55}
+.ev-cta{display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:1.25rem 1.25rem 1.25rem 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:.88rem;border:1px solid var(--ink);border-bottom:3px solid var(--gold);border-radius:6px;padding:.5rem .8rem;text-align:center}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1B1B19}
+.btn:hover{filter:brightness(.96)}
+.ev-note{font-family:var(--display);font-size:.72rem;color:var(--ink-3);text-align:center;line-height:1.3}
+
+.ev-group > p.horizon{max-width:none}
+.horizon{margin:1rem 0 0;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;font-family:var(--display);font-size:.95rem;color:var(--ink-2);background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.5rem}
+.horizon .hz-label{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--ink-3);border:1px solid var(--rule-2);border-radius:4px;padding:.25rem .55rem;white-space:nowrap}
+.horizon .hz-text{flex:1 1 20rem}
+.horizon a{font-weight:800;color:var(--gold-ink);white-space:nowrap}
+
+/* Must not miss */
+.must{background:var(--band);color:var(--band-ink);margin-top:3.5rem}
+.must .wrap{padding-top:3rem;padding-bottom:3rem}
+.must h2{font-family:var(--display);font-weight:900;font-stretch:118%;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 1.75rem;letter-spacing:-.015em}
+.must ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.must li{border-top:1px solid #4A4A44;padding-top:1rem}
+.must .act{display:inline-block;font-family:var(--display);font-size:.72rem;font-weight:800;letter-spacing:.08em;background:var(--gold);color:#1B1B19;padding:.25rem .55rem;border-radius:3px;margin-bottom:.7rem}
+.must p{margin:0;color:var(--band-ink);font-size:1.05rem;line-height:1.55}
+.must p small{display:block;color:var(--band-ink-2);font-size:.92rem;margin-top:.4rem}
+
+/* Checklist */
+.check{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:2rem 2.25rem;margin:3rem 0 0}
+.check h2{font-family:var(--display);font-weight:900;font-stretch:115%;font-size:1.8rem;margin:0 0 .3rem}
+.check > p{color:var(--ink-3);margin:0 0 1.25rem}
+.check ol{margin:0;padding:0;list-style:none;counter-reset:k;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem}
+.check li{counter-increment:k;display:grid;grid-template-columns:2rem 1fr;gap:.5rem;padding:.85rem 0;border-top:1px solid var(--rule)}
+.check li::before{content:counter(k);font-family:var(--display);font-weight:900;color:var(--gold);font-size:1.1rem}
+.check b{font-family:var(--display)}
+
+.li-btn{display:inline-flex;align-items:center;gap:.6rem;margin-top:.5rem;min-height:44px;padding:.6rem 1.1rem;font-family:var(--display);font-weight:800;font-size:.95rem;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:6px;border-bottom:3px solid var(--gold)}
+.li-btn:hover{filter:brightness(1.15)}
+.closing{text-align:left}
+.legend{font-family:var(--display);font-size:.85rem;color:var(--ink-3);line-height:1.65;margin:2.5rem 0 0;max-width:52rem}
+footer{border-top:1px solid var(--rule);margin-top:3rem}
+footer .wrap{padding-top:1.75rem;padding-bottom:3rem;font-family:var(--display);font-size:.85rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+footer b{color:var(--ink)}
+
+@media (max-width:980px){
+  .cover .wrap{grid-template-columns:1fr;gap:2rem}
+  .story{grid-template-columns:1fr;gap:1.75rem;padding:2rem}
+  .side{border-left:0;border-top:1px solid var(--rule);padding:1.25rem 0 0;position:static}
+  .event{grid-template-columns:1fr}
+  .date{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:.55rem;border-right:0;border-bottom:4px solid var(--gold);padding:.8rem 1.25rem;text-align:left}
+  .date .d{order:-1;font-size:1.7rem;margin:0}
+  .date .m{font-size:.8rem}
+  .date .fmt{margin:0 0 0 auto;align-self:center}
+  .event.near{box-shadow:none}
+  .ev-body{padding:1.1rem 1.25rem .5rem}
+  .ev-cta{grid-column:auto;flex-direction:row;align-items:center;gap:1rem;padding:.5rem 1.25rem 1.25rem}
+  .ev-cta .btn{flex:0 1 16rem}
+  .must ol{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:1.06rem}
+  .wrap{padding:0 1.1rem}
+  .brief ol,.parts,.mini,.check ol{grid-template-columns:1fr}
+  .opener .wrap{grid-template-columns:1fr;gap:.5rem}
+  .story{padding:1.5rem 1.25rem}
+  .tracker .row{grid-template-columns:1fr;gap:.3rem}
+  .tracker .row.head{display:none}
+  .facts div{grid-template-columns:6.5rem 1fr}
+  .check{padding:1.5rem 1.25rem}
+}
+@media (max-width:720px){
+  .ev-cta{flex-direction:column;align-items:stretch;gap:.5rem}
+  .ev-cta .btn{flex:none}
+  .brief{padding-top:2.25rem}
+  .horizon{padding:1rem 1.25rem}
+}
+@media print{
+  .bar{display:none}
+  body{background:#fff}
+  .story,.event,.mini article,.tracker,.check{break-inside:avoid}
+  .side{position:static}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bar" role="navigation" aria-label="Secções">
+  <div class="wrap">
+    <a class="mark" href="index.html" title="Todas as edições">RADAR <span>OT &amp; IIoT</span></a>
+    <nav>
+      <a href="#parte-1" data-sec="parte-1">I&nbsp;Novidades</a>
+      <a href="#parte-2" data-sec="parte-2">II&nbsp;Segurança</a>
+      <a href="#parte-3" data-sec="parte-3">III&nbsp;Eventos</a>
+      <a href="index.html">Edições</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</div>
+
+<header class="cover" id="topo">
+  <div class="wrap">
+    <div>
+      <p class="kick"><b>por Breno Carneiro</b>, Operational Technology &amp; Industrial IoT</p>
+      <h1 class="title">RADAR</h1>
+      <p class="title-sub">OT <em>&amp;</em> IIoT</p>
+      <p class="dek">Revista semanal para quem gere tecnologia industrial: o que foi lançado, o que foi atacado e onde vale a pena estar nos próximos seis meses.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Edição</dt><dd>14 de dezembro de 2026</dd></div>
+      <div><dt>Notícias</dt><dd>7 a 13 dez 2026</dd></div>
+      <div><dt>Agenda</dt><dd>Até 14 de junho de 2027</dd></div>
+      <div><dt>Leitura</dt><dd>Cerca de 12 minutos</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="wrap brief" aria-labelledby="tres-minutos">
+    <h2 id="tres-minutos">Se só tiver três minutos</h2>
+    <ol>
+      <li class="alert">
+        <span class="n">1</span>
+        <p>A Dragos descreveu o TURNTAG, que reescreve valores em PLC Rockwell acessíveis pela internet sem explorar falhas nem usar credenciais: perto de 2 mil controladores bloqueados e cerca de 300 com valores alterados em julho. O Reino Unido atribuiu a campanha ao Irão.</p>
+        <a href="#turntag">Ler o caso</a>
+      </li>
+      <li>
+        <span class="n">2</span>
+        <p>A Siemens publicou duas falhas no S7-1500, com CVSS 3.1 de 7.5, ligadas ao PUT/GET e ao bloco BRCV. O firmware V4.2.0 corrige parte dos CPU; para os restantes, a mitigação é desligar PUT/GET e filtrar a porta 102.</p>
+        <a href="#siemens">Ler o caso</a>
+      </li>
+      <li>
+        <span class="n">3</span>
+        <p>A CompTIA lançou a 8 de dezembro a SecOT+, a sua primeira certificação dedicada à segurança OT, para profissionais com pelo menos cinco anos de experiência somada em OT e em segurança OT.</p>
+        <a href="#secot">Ler a notícia</a>
+      </li>
+    </ol>
+  </section>
+
+  <nav class="wrap parts" aria-label="Partes da edição">
+    <a href="#parte-1"><div class="pn">I</div><div class="pt">Novidades e lançamentos</div><p class="pd">4 anúncios, da certificação SecOT+ aos agentes de IA na engenharia</p></a>
+    <a href="#parte-2"><div class="pn">II</div><div class="pt">Segurança</div><p class="pd">4 casos, 3 notas e acompanhamento</p></a>
+    <a href="#parte-3"><div class="pn">III</div><div class="pt">Eventos</div><p class="pd">Península Ibérica e Europa</p></a>
+  </nav>
+
+  <!-- PARTE I -->
+  <section id="parte-1" aria-labelledby="h-p1">
+    <div class="opener">
+      <div class="wrap">
+        <div class="big" aria-hidden="true">I</div>
+        <div>
+          <h2 id="h-p1">Novidades e lançamentos</h2>
+          <p>Uma semana sem grandes feiras trouxe anúncios sobre competências e software: uma certificação dedicada à segurança OT, agentes de IA ligados aos dados de engenharia, IA no planeamento da indústria de processo e robôs de armazém em escala. Separamos o que foi demonstrado do que é promessa.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap stack">
+<article class="story" id="secot">
+<div class="body">
+<div class="tags"><span class="tag dark">COMPETÊNCIAS E NORMAS</span><span class="tag">FONTE OFICIAL</span><span class="tag">IMPRENSA ESPECIALIZADA</span></div>
+<h3>CompTIA lança a SecOT+, a sua primeira certificação dedicada à segurança OT</h3>
+<p class="meta">8 de dezembro de 2026, <i>CompTIA (PR Newswire)</i>; 9 de dezembro, <i>Industrial Cyber</i></p>
+<h4>O que foi anunciado</h4><p>A 8 de dezembro, a CompTIA lançou a SecOT+, a primeira certificação da organização dedicada à segurança de tecnologia operacional. Destina-se a engenheiros de controlo e de cibersegurança OT com pelo menos três anos de experiência prática em OT e dois anos a proteger estes ambientes. Segundo a Industrial Cyber, o exame cobre seis domínios, de PLC, SCADA e DCS a Modbus, DNP3, segmentação de rede e SBOM, com referências à ISA/IEC 62443, às orientações do NIST e ao MITRE ATT&amp;CK for ICS.</p>
+<div class="explain"><h4>Entender o tema</h4><p>Uma certificação profissional atesta, por exame, que alguém domina um conjunto definido de conhecimentos. Em OT, a falta conhecida é de pessoas que entendam ao mesmo tempo o processo industrial e a segurança informática. A IEC 62443 é a família de normas de referência para a segurança de sistemas de automação; o MITRE ATT&amp;CK for ICS é um catálogo público de técnicas observadas em ataques a sistemas industriais; uma SBOM é a lista dos componentes de software de um produto, útil para saber se uma falha num componente afeta um equipamento.</p></div>
+<h4>O que está demonstrado e o que é promessa</h4><p>Segundo a CompTIA, o exame e a formação CertMaster estão disponíveis desde 8 de dezembro. O comunicado não publica preço nem código do exame, e fala em seis áreas mas descreve apenas três: impactos físicos e de segurança das ameaças, governação e conformidade em OT, e resposta a eventos e incidentes. A acreditação ISO/IEC 17024 e o alinhamento com os quadros de competências do Departamento de Defesa dos EUA são planos, sem data.</p>
+<div class="verify"><h4>A minha leitura</h4><p>A exigência de cinco anos de experiência somados faz dela uma certificação para quem já trabalha em OT, não uma porta de entrada, e isso é coerente com o tema. O valor real vai depender de empresas e integradores a pedirem em concursos, como já acontece com a GICSP e com as certificações ISA/IEC 62443. Enquanto isso não acontece, a lista de domínios serve como guião de formação interna para equipas pequenas.</p></div>
+</div>
+<aside class="side"><h5>FICHA</h5><dl><div><dt>Entidade</dt><dd>CompTIA</dd></div><div><dt>Certificação</dt><dd>SecOT+</dd></div><div><dt>Requisitos</dt><dd>3 anos de experiência OT e 2 anos em segurança OT</dd></div><div><dt>Referências</dt><dd>ISA/IEC 62443, NIST, MITRE ATT&amp;CK for ICS</dd></div><div><dt>Disponibilidade</dt><dd>Desde 8 de dezembro de 2026</dd></div><div><dt>Preço</dt><dd>Não divulgado</dd></div></dl><h5>FONTES</h5><ul class="links"><li><a href="https://www.prnewswire.com/news-releases/comptia-launches-secot-to-strengthen-cyber-resilience-302959405.html" target="_blank" rel="noopener">Comunicado da CompTIA (PR Newswire)<small>8 dez 2026</small></a></li><li><a href="https://industrialcyber.co/news/comptia-introduces-secot-certification-to-secure-ics-systems-address-industrial-workforce-skills-gap/" target="_blank" rel="noopener">Consultar Industrial Cyber<small>9 dez 2026</small></a></li></ul></aside>
+</article>
+<article class="story" id="designcenter">
+<div class="body">
+<div class="tags"><span class="tag dark">IA NA ENGENHARIA</span><span class="tag">IMPRENSA ESPECIALIZADA</span></div>
+<h3>Siemens junta agentes de IA e um servidor MCP ao software de engenharia Designcenter</h3>
+<p class="meta">11 de dezembro de 2026, <i>Robotics &amp; Automation News</i></p>
+<h4>O que foi anunciado</h4><p>Segundo a Robotics &amp; Automation News, a Siemens apresentou a 11 de dezembro agentes de IA especializados no Designcenter, o seu conjunto de software de projeto mecânico, para ajudar a compreender desenhos, validar trabalho e automatizar documentação. A arquitetura assenta num servidor MCP aberto com acesso aos dados de engenharia do Teamcenter, e o Solid Edge ganha um modo agêntico, em acesso antecipado, para tarefas de vários passos. A Siemens diz que gerar desenhos 2D a partir de modelos 3D pode reduzir em 60 a 80 por cento o tempo até um desenho pronto para revisão.</p>
+<div class="explain"><h4>Entender o tema</h4><p>O MCP (Model Context Protocol) é um protocolo aberto que define como um modelo de IA pede dados ou executa ações noutras aplicações, através de um servidor que expõe essas funções. Ligar um agente ao PLM, o sistema que guarda a história de cada peça e de cada versão, dá-lhe contexto real, mas também o põe em contacto com a informação que define o produto. O fio digital é a ligação rastreável entre projeto, simulação, fabrico e qualidade.</p></div>
+<h4>O que está demonstrado e o que é promessa</h4><p>Não há casos de cliente nem método de medição para os 60 a 80 por cento, que são uma afirmação da Siemens. Só o modo agêntico tem estado definido, acesso antecipado; para as restantes funções não há data de disponibilidade geral. O único dado comercial é que o Designcenter X Essentials vem incluído, sem custo adicional, nas licenças Designcenter X Solid Edge. O artigo não remete para um comunicado da Siemens.</p>
+<div class="verify"><h4>A minha leitura</h4><p>É a segunda semana seguida com um grande fabricante a ligar agentes às ferramentas de engenharia, depois de a Rockwell ter mostrado geração de código de PLC fora de linha. A escolha do MCP é o ponto a reter: abre os dados de engenharia a outros agentes, o que é útil, mas cria uma nova interface que precisa de permissões e registos como qualquer API. Para fabricantes de máquinas e gabinetes de engenharia, o efeito nos prazos pode ser real; para uma fábrica que pouco projeta, é sobretudo um sinal de direção.</p></div>
+</div>
+<aside class="side"><h5>FICHA</h5><dl><div><dt>Empresa</dt><dd>Siemens</dd></div><div><dt>Produto</dt><dd>Designcenter (Solid Edge, Designcenter X) com Teamcenter</dd></div><div><dt>Novidade</dt><dd>Agentes de IA, servidor MCP, Digital Thread Explorer</dd></div><div><dt>Estado</dt><dd>Modo agêntico em acesso antecipado; restantes sem data</dd></div><div><dt>Métrica</dt><dd>60 a 80% menos tempo em desenhos 2D, segundo a Siemens</dd></div><div><dt>Preço</dt><dd>Não divulgado</dd></div></dl><h5>FONTES</h5><ul class="links"><li><a href="https://roboticsandautomationnews.com/2026/12/11/siemens-brings-industrial-ai-agents-into-designcenter-engineering-software/108551/" target="_blank" rel="noopener">Consultar Robotics &amp; Automation News<small>11 dez 2026</small></a></li></ul></aside>
+</article>
+<article class="story" id="aspen">
+<div class="body">
+<div class="tags"><span class="tag dark">IA NO PLANEAMENTO</span><span class="tag">IMPRENSA ESPECIALIZADA</span></div>
+<h3>Emerson acrescenta automação de fluxos, análise de incerteza e um agente de IA ao planeamento Aspen Unified</h3>
+<p class="meta">11 de dezembro de 2026, <i>Engineering.com</i></p>
+<h4>O que foi anunciado</h4><p>A 11 de dezembro, segundo a Engineering.com, a Emerson alargou o Aspen Unified, o seu software de planeamento e programação para refinação e químicos a granel, com três funções: automação de fluxos de trabalho em low-code através do AspenTech Workflow, também com aplicações de terceiros; análise de incerteza, com distribuições de probabilidade em variáveis como a rentabilidade de cada ativo; e IA agêntica no Aspen Unified PIMS, através da plataforma AVA, com interação em linguagem natural.</p>
+<div class="explain"><h4>Entender o tema</h4><p>Planear uma refinaria ou uma fábrica química é resolver um modelo de otimização: que matérias-primas comprar, que unidades usar e que produtos fazer para maximizar a margem. Low-code significa montar automatismos com blocos visuais, sem programar. A análise de incerteza troca um valor único, como o preço de uma matéria-prima, por um intervalo provável, e mostra quão robusto é o plano quando esse valor muda.</p></div>
+<h4>O que está demonstrado e o que é promessa</h4><p>Segundo a Engineering.com, as funções estão disponíveis com licenciamento premium do Aspen Unified. Não há preço, clientes nem métricas de resultados, e o artigo não remete para um comunicado da Emerson.</p>
+<div class="verify"><h4>A minha leitura</h4><p>O setor é refinação e química, não alimentar, mas o padrão interessa a qualquer indústria de processo: a IA entra primeiro pelo planeamento, onde um erro aparece num ecrã antes de chegar a uma válvula. A análise de incerteza é a parte mais madura e talvez a mais útil, porque obriga a discutir intervalos em vez de um número único. Falta ver como o agente explica as escolhas do otimizador a quem as tem de aprovar.</p></div>
+</div>
+<aside class="side"><h5>FICHA</h5><dl><div><dt>Empresa</dt><dd>Emerson (AspenTech)</dd></div><div><dt>Produto</dt><dd>Aspen Unified e Aspen Unified PIMS</dd></div><div><dt>Novidades</dt><dd>AspenTech Workflow, análise de incerteza, IA agêntica via AVA</dd></div><div><dt>Setores</dt><dd>Refinação e químicos a granel</dd></div><div><dt>Disponibilidade</dt><dd>Disponível com licença premium, segundo a publicação</dd></div><div><dt>Preço</dt><dd>Não divulgado</dd></div></dl><h5>FONTES</h5><ul class="links"><li><a href="https://www.engineering.com/emerson-expands-aspen-unified-with-automation-and-ai-tools/" target="_blank" rel="noopener">Consultar Engineering.com<small>11 dez 2026</small></a></li></ul></aside>
+</article>
+<article class="story" id="hai">
+<div class="body">
+<div class="tags"><span class="tag dark">LOGÍSTICA AUTOMATIZADA</span><span class="tag">IMPRENSA ESPECIALIZADA</span><span class="tag">COMUNICAÇÃO COMERCIAL</span></div>
+<h3>Hai Robotics diz ter duplicado para 20 mil os robôs de armazém contratados em três meses</h3>
+<p class="meta">10 de dezembro de 2026, <i>The Robot Report</i></p>
+<h4>O que foi anunciado</h4><p>Segundo a The Robot Report, a Hai Robotics afirma ter mais de 20 mil robôs HaiClimber contratados em projetos de clientes no fim de novembro de 2026, o dobro dos 10 mil anunciados em agosto. Seis projetos HaiPick Climb envolvem mais de mil robôs cada um.</p>
+<div class="explain"><h4>Entender o tema</h4><p>Estes sistemas são armazéns automáticos de caixas: robôs que sobem às estantes buscam contentores e levam-nos a estações onde uma pessoa ou um braço robótico prepara a encomenda, no modelo conhecido como mercadoria até à pessoa. Num armazém de produto embalado, a vantagem é a densidade de armazenamento e o fim das deslocações a pé; a contrapartida é que cada movimento depende de software, de rede e de um sistema de gestão do armazém.</p></div>
+<h4>O que está demonstrado e o que é promessa</h4><p>Os números são da empresa e referem robôs contratados, não instalados nem em funcionamento, sem verificação independente. O caso com mais detalhe no artigo é o da ANTA, que passou de 125 para 291 robôs em duas fases e funciona há mais de um ano.</p>
+<div class="verify"><h4>A minha leitura</h4><p>O número que importa não é 20 mil, é a diferença entre contratado e a funcionar, que a empresa não publica. Ainda assim, mostra que a automação de armazém com robôs móveis saiu da fase piloto para encomendas de grande escala. Para quem trabalha com produto refrigerado, a pergunta a fazer a qualquer fornecedor é que referências tem nessas condições e como o sistema recupera quando a rede falha.</p></div>
+</div>
+<aside class="side"><h5>FICHA</h5><dl><div><dt>Empresa</dt><dd>Hai Robotics</dd></div><div><dt>Produto</dt><dd>HaiClimber, sistema HaiPick Climb</dd></div><div><dt>Métrica</dt><dd>Mais de 20 mil robôs contratados, segundo a empresa</dd></div><div><dt>Estado</dt><dd>Contratados; número em funcionamento não divulgado</dd></div><div><dt>Verificação</dt><dd>Sem verificação independente</dd></div></dl><h5>FONTES</h5><ul class="links"><li><a href="https://www.therobotreport.com/how-hai-robotics-doubled-its-contracted-robots-in-three-months/" target="_blank" rel="noopener">Consultar The Robot Report<small>10 dez 2026</small></a></li></ul></aside>
+</article>
+    </div>
+  </section>
+
+  <!-- PARTE II -->
+  <section id="parte-2" aria-labelledby="h-p2">
+    <div class="opener">
+      <div class="wrap">
+        <div class="big" aria-hidden="true">II</div>
+        <div>
+          <h2 id="h-p2">Segurança</h2>
+          <p>Um malware que altera valores em PLC sem explorar falhas, um Patch Tuesday da Siemens com correções em falta para parte do S7-1500 e duas paragens industriais que mostram o custo da contenção. A classificação mede o risco geral comunicado pelas fontes, não a exposição de uma instalação concreta.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap stack">
+<article class="story lead" id="turntag">
+<div class="body">
+<div class="tags"><span class="tag high">ELEVADO</span><span class="tag dark">MALWARE ICS</span><span class="tag">FONTE OFICIAL</span><span class="tag">IMPRENSA ESPECIALIZADA</span></div>
+<h3>Dragos descreve o TURNTAG, malware que altera valores em PLC Rockwell sem explorar falhas, e o Reino Unido atribui ao Irão a campanha de julho</h3>
+<p class="meta">9 de dezembro de 2026, <i>Dragos</i>; 9 de dezembro, <i>Cybersecurity Dive</i></p>
+<h4>O que aconteceu</h4><p>A 9 de dezembro, a Dragos publicou a análise do TURNTAG, que considera o décimo malware conhecido feito para sistemas de controlo industrial, e atribui-o a um grupo que designa STRUVITE. Na primeira vaga, a 26 e 27 de julho de 2026, os atacantes mudaram palavras-passe e endereços IP de controladores Rockwell MicroLogix 1100 e 1400 em serviços de água dos EUA: segundo a Dragos, perto de 2 mil controladores em mais de 100 serviços ficaram bloqueados. Na segunda vaga, de 28 a 31 de julho, o TURNTAG correu contra cerca de 300 CompactLogix, e cerca de 97 por cento mostram valores alterados.</p>
+<h4>O que diz a fonte oficial</h4><p>A Dragos diz que o TURNTAG não precisa de exploit nem de credenciais: bastou os controladores estarem acessíveis a partir da internet. O malware reescreve valores que o controlador usa para conduzir o processo físico, e o equipamento pode continuar a parecer normal até a alteração se notar no processo. A empresa diz não ter corroborado qualquer ligação ao grupo CyberAv3ngers. No mesmo dia, segundo a Cybersecurity Dive, o ministro britânico da Segurança, Dan Jarvis, atribuiu ao Irão a campanha de julho contra dispositivos industriais, que também perturbou uma empresa britânica não identificada.</p>
+<div class="explain"><h4>Entender o tema</h4><p>Num PLC, além do programa, há tabelas de dados: pontos de ajuste, limites, temporizações, contadores. Alterar esses valores muda o comportamento da máquina sem tocar na lógica, o que escapa a quem só compara versões do programa. Os MicroLogix e CompactLogix comunicam por EtherNet/IP e CIP, protocolos que aceitam leituras e escritas de quem chega à porta de rede se as proteções do controlador não estiverem ativas.</p></div>
+<h4>Porque acontece</h4><p>Controladores ligados diretamente à internet, muitas vezes para manutenção remota, sem filtro entre a rede pública e a porta do protocolo industrial. Não é uma vulnerabilidade de produto com correção: é uma questão de configuração e de arquitetura de rede.</p>
+<h4>Porque importa</h4><p>A Dragos aponta impactos em água, petróleo e gás e eletricidade em mais de duas dezenas de países, sobretudo nos EUA. Para a indústria transformadora, o mecanismo serve para qualquer PLC exposto: um valor alterado em silêncio num processo térmico ou de dosagem pode afetar qualidade ou segurança antes de alguém olhar para o controlador.</p>
+<div class="verify"><h4>A minha leitura</h4><p>É o caso da semana porque junta duas coisas incómodas: não há patch para instalar e o dano está nos dados, não no programa. A defesa útil é pouco vistosa e barata: nenhum controlador acessível da internet e um registo de valores de referência para comparar depois de qualquer suspeita. A atribuição britânica e a análise técnica da Dragos não falam exatamente da mesma coisa, e convém não as fundir numa só história.</p></div>
+</div>
+<aside class="side"><h5>FICHA</h5><dl><div><dt>Investigação</dt><dd>Dragos</dd></div><div><dt>Malware</dt><dd>TURNTAG</dd></div><div><dt>Grupo</dt><dd>STRUVITE, segundo a Dragos</dd></div><div><dt>Alvos</dt><dd>Rockwell MicroLogix 1100 e 1400, CompactLogix acessíveis pela internet</dd></div><div><dt>CVE</dt><dd>Não aplicável: sem exploração de falha</dd></div><div><dt>Severidade publicada</dt><dd>Não aplicável</dd></div><div><dt>Correção</dt><dd>Não aplicável; mitigação por arquitetura</dd></div><div><dt>Exploração</dt><dd>Confirmada pela Dragos em julho de 2026</dd></div><div><dt>Atribuição</dt><dd>Irão, segundo o governo britânico; ligação a CyberAv3ngers não corroborada pela Dragos</dd></div></dl><h5>FONTES</h5><ul class="links"><li><a href="https://www.dragos.com/blog/turntag-ics-malware-struvite" target="_blank" rel="noopener">Análise da Dragos<small>9 dez 2026</small></a></li><li><a href="https://www.cybersecuritydive.com/news/uk-links-iran-july-industrial-device-hack/876911/" target="_blank" rel="noopener">Consultar Cybersecurity Dive<small>9 dez 2026</small></a></li></ul></aside>
+</article>
+<article class="story" id="siemens">
+<div class="body">
+<div class="tags"><span class="tag high">ELEVADO</span><span class="tag dark">PLC E ENERGIA</span><span class="tag">FONTE OFICIAL</span><span class="tag">IMPRENSA ESPECIALIZADA</span></div>
+<h3>Siemens fecha o ano com 13 avisos: falhas no S7-1500 sem correção para parte da família e duas falhas críticas sem correção</h3>
+<p class="meta">8 de dezembro de 2026, <i>Siemens ProductCERT</i>; 9 de dezembro, <i>SecurityWeek</i></p>
+<h4>O que aconteceu</h4><p>No Patch Tuesday de 8 de dezembro, a Siemens publicou 13 novos avisos com cerca de 30 vulnerabilidades, segundo a SecurityWeek. No S7-1500, o aviso SSA-100665 descreve duas falhas exploráveis pela rede: CVE-2026-136161, leitura fora dos limites no serviço PUT/GET, e CVE-2026-136162, escrita fora dos limites ligada ao bloco BRCV, que pode deixar o controlador indisponível. O SSA-339744 junta duas falhas de request smuggling no servidor web dos S7, que só afetam quem o publica atrás de um proxy reverso.</p>
+<h4>O que diz a fonte oficial</h4><p>A Siemens atribui às duas falhas do SSA-100665 CVSS 3.1 de 7.5 e CVSS 4.0 de 8.2. O firmware V4.2.0 corrige vários CPU S7-1500 e ET 200SP, mas para muitos outros produtos da lista o aviso diz que não há correção, e para versões antigas do PLCSIM não está prevista. As mitigações são não ativar o servidor PUT/GET, limitar a porta TCP 102 a equipamentos de confiança e evitar o bloco BRCV no programa. Ficam ainda sem correção duas falhas com CVSS 3.1 de 9.8: CVE-2026-121879, travessia de diretórios no SICAM FCM Configurator, e CVE-2026-98432, uma falha do kernel Linux que a Siemens associa ao SENTRON 7KT PAC1261 Data Manager. Nenhum dos avisos refere exploração.</p>
+<div class="explain"><h4>Entender o tema</h4><p>PUT/GET é o mecanismo antigo da Siemens que deixa outro equipamento ler e escrever diretamente na memória do PLC pela porta 102, sem as proteções de acesso dos protocolos mais recentes. Vem desativado por omissão no S7-1500 e é muitas vezes ligado para comunicar com SCADA ou com equipamentos de terceiros. BRCV é um bloco de função usado para receber dados de outro PLC. Request smuggling aproveita diferenças na forma como um proxy e um servidor interpretam o mesmo pedido HTTP.</p></div>
+<h4>Porque acontece</h4><p>Serviços de compatibilidade que interpretam pacotes da rede antes de qualquer verificação de identidade são uma superfície recorrente para erros de memória; aqui, basta chegar à porta 102. No SENTRON, a falha vem de um componente de terceiros, o kernel Linux, cujo registo CVE nem menciona a Siemens: é a dependência dos equipamentos industriais de software genérico, com correção dependente de cada fabricante.</p>
+<h4>Porque importa</h4><p>O S7-1500 é dos controladores mais instalados na indústria europeia. Uma falha que pode parar o CPU, sem correção para parte da família, obriga a depender de configuração e segmentação. No registo CVE, a CISA indica que não há exploração conhecida, o que reduz a urgência mas não o risco de um PLC alcançável a partir de redes de escritório ou de acessos remotos.</p>
+<div class="verify"><h4>A minha leitura</h4><p>A lição prática é antiga: PUT/GET ligado por conveniência é uma porta aberta que só deve existir onde é indispensável, e sempre com a porta 102 filtrada. Quem tem S7-1500 deve dividir a lista em três: atualizar para V4.2.0 onde existe, desligar PUT/GET onde não é usado e isolar o resto. As duas falhas de 9.8 tocam produtos de nicho na área da energia e lembram que um CVSS alto não diz quantas instalações estão realmente expostas.</p></div>
+</div>
+<aside class="side"><h5>FICHA</h5><dl><div><dt>Fabricante</dt><dd>Siemens</dd></div><div><dt>Produtos</dt><dd>SIMATIC S7-1500, ET 200SP, ET 200pro, S7-1200 G2, PLCSIM; SICAM FCM Configurator; SENTRON 7KT PAC1261 Data Manager</dd></div><div><dt>CVE</dt><dd>CVE-2026-136161 e -136162 (SSA-100665); CVE-2026-64978 e -64979 (SSA-339744); CVE-2026-121879 (SSA-924499); CVE-2026-98432 (SSA-427637)</dd></div><div><dt>Severidade publicada</dt><dd>CVSS 3.1 de 7.5 e 4.0 de 8.2; 6.5 e 6.3; 9.8 e 9.3; 9.8 (Siemens)</dd></div><div><dt>Versões afetadas</dt><dd>S7-1500 e ET 200SP abaixo de V4.2.0 e outros em todas as versões; SICAM e SENTRON em todas as versões</dd></div><div><dt>Correção</dt><dd>V4.2.0 para parte dos CPU; restantes sem correção</dd></div><div><dt>Exploração</dt><dd>Não confirmado; a CISA indica nenhuma conhecida no registo CVE</dd></div></dl><h5>FONTES</h5><ul class="links"><li><a href="https://cert-portal.siemens.com/productcert/html/ssa-100665.html" target="_blank" rel="noopener">Aviso Siemens SSA-100665<small>8 dez 2026, atualizado a 10 dez</small></a></li><li><a href="https://cert-portal.siemens.com/productcert/html/ssa-339744.html" target="_blank" rel="noopener">Aviso Siemens SSA-339744<small>8 dez 2026</small></a></li><li><a href="https://cert-portal.siemens.com/productcert/html/ssa-924499.html" target="_blank" rel="noopener">Aviso Siemens SSA-924499<small>8 dez 2026</small></a></li><li><a href="https://cert-portal.siemens.com/productcert/html/ssa-427637.html" target="_blank" rel="noopener">Aviso Siemens SSA-427637<small>8 dez 2026</small></a></li><li><a href="https://cveawg.mitre.org/api/cve/CVE-2026-136161" target="_blank" rel="noopener">Registo CVE (CVE.org)<small>8 dez 2026</small></a></li><li><a href="https://www.securityweek.com/ics-patch-tuesday-siemens-schneider-close-out-the-year/" target="_blank" rel="noopener">Consultar SecurityWeek<small>9 dez 2026</small></a></li></ul></aside>
+</article>
+<article class="story" id="agco">
+<div class="body">
+<div class="tags"><span class="tag mod">MODERADO</span><span class="tag dark">INCIDENTE NA INDÚSTRIA</span><span class="tag">FONTE OFICIAL</span><span class="tag">IMPRENSA ESPECIALIZADA</span></div>
+<h3>AGCO declara à SEC acesso não autorizado a sistemas de negócio e de fabrico da PTx, a divisão de agricultura de precisão</h3>
+<p class="meta">6 de dezembro de 2026, <i>AGCO (formulário 8-K à SEC)</i>; 8 de dezembro, <i>The Record</i></p>
+<h4>O que aconteceu</h4><p>A AGCO, fabricante de máquinas agrícolas, informou a SEC num formulário 8-K com data de 6 de dezembro, assinado a 7, que detetou a 15 de novembro acesso não autorizado de terceiros a sistemas de negócio e de fabrico da PTx, o seu negócio de agricultura de precisão. Algumas instalações da PTx estão temporariamente indisponíveis e a capacidade de satisfazer certas encomendas foi afetada.</p>
+<h4>O que diz a fonte oficial</h4><p>A empresa diz não ter evidência de efeito na qualidade ou na segurança dos produtos e acredita que a ameaça está contida na PTx, sem sinais de comprometimento mais amplo. Espera um impacto material nos resultados do quarto trimestre e do ano de 2026, sem indicar valor, e diz que o alcance total ainda não é conhecido. Não há atribuição; segundo a The Record, nenhum grupo tinha reivindicado o ataque até 8 de dezembro.</p>
+<div class="explain"><h4>Entender o tema</h4><p>O formulário 8-K é a comunicação obrigatória de factos relevantes ao regulador bolsista dos EUA; os incidentes de cibersegurança materiais são declarados no item 1.05. Agricultura de precisão junta guiamento por satélite, sensores e software que comandam as máquinas no campo; a PTx é a divisão da AGCO que desenvolve e fabrica esses sistemas.</p></div>
+<h4>Porque acontece</h4><p>A empresa não divulga vetor nem tipo de ataque; qualquer explicação seria especulação.</p>
+<h4>Porque importa</h4><p>Entre a deteção, a 15 de novembro, e a comunicação passaram três semanas, e as instalações continuavam afetadas. A expressão sistemas de fabrico, sem dizer se inclui controlo industrial, mostra como estes relatórios deixam de fora precisamente o que interessa a quem gere OT.</p>
+<div class="verify"><h4>A minha leitura</h4><p>É mais um caso em que a paragem vem de sistemas de negócio e de fabrico, não de um ataque sofisticado a PLC, e em que a recuperação se mede em semanas. Para a cadeia agroalimentar, a AGCO é fornecedora de máquinas e tecnologia, e um fornecedor parado chega aos prazos de quem depende dele. A pergunta que fica para qualquer fábrica é quanto tempo aguenta com o MES ou o ERP indisponíveis.</p></div>
+</div>
+<aside class="side"><h5>FICHA</h5><dl><div><dt>Empresa</dt><dd>AGCO, divisão PTx</dd></div><div><dt>Deteção</dt><dd>15 de novembro de 2026</dd></div><div><dt>Comunicação</dt><dd>Formulário 8-K de 6 de dezembro de 2026</dd></div><div><dt>Sistemas afetados</dt><dd>Negócio e fabrico da PTx; controlo industrial não referido</dd></div><div><dt>Vetor e autor</dt><dd>Não confirmado</dd></div><div><dt>CVE</dt><dd>Não aplicável</dd></div><div><dt>Impacto</dt><dd>Material no 4.º trimestre e no ano de 2026, segundo a empresa</dd></div></dl><h5>FONTES</h5><ul class="links"><li><a href="https://www.sec.gov/Archives/edgar/data/880266/000110465926135257/agco-20261206x8k.htm" target="_blank" rel="noopener">Formulário 8-K da AGCO (SEC)<small>6 dez 2026</small></a></li><li><a href="https://therecord.media/agco-agriculture-company-ptx-hacked" target="_blank" rel="noopener">Consultar The Record<small>8 dez 2026</small></a></li></ul></aside>
+</article>
+<article class="story" id="lges">
+<div class="body">
+<div class="tags"><span class="tag info">INFORMATIVO</span><span class="tag dark">PARAGEM DE PRODUÇÃO</span><span class="tag">IMPRENSA ESPECIALIZADA</span></div>
+<h3>LG Energy Solution desliga a rede e para fábricas de baterias depois de um ciberataque</h3>
+<p class="meta">7 de dezembro de 2026, <i>The Record</i></p>
+<h4>O que aconteceu</h4><p>Segundo a The Record, a LG Energy Solution detetou um ciberataque na madrugada de 6 de dezembro e desligou por precaução os sistemas de rede na Coreia do Sul e no estrangeiro. Num comunicado regulatório citado pela publicação, a empresa diz estar a retomar a produção por fases, depois de verificações de segurança: sete das 15 fábricas tinham concluído as inspeções e retomado, todas nos EUA segundo a imprensa.</p>
+<div class="explain"><h4>Entender o tema</h4><p>Desligar a rede de forma preventiva é uma decisão de contenção: corta o caminho do atacante entre locais, mas para também as fábricas que dependem de sistemas centrais para receber ordens, receitas ou dados de rastreabilidade. O custo dessa decisão depende de quanto cada fábrica consegue funcionar sozinha.</p></div>
+<h4>Porque acontece</h4><p>A imprensa sul-coreana suspeita de ransomware; a empresa não o confirmou nem disse como o atacante entrou.</p>
+<h4>Porque importa</h4><p>Segundo a mesma publicação, a investigação interna não encontrou roubo de dados nem controlo das instalações de fabrico, e a empresa disse à agência Yonhap que o malware não foi ativado. Mesmo assim, a produção parou a nível global. A The Record lembra que a empresa sofreu um ataque de ransomware numa fábrica no estrangeiro em novembro de 2025.</p>
+<div class="verify"><h4>A minha leitura</h4><p>Se o malware não chegou a ser ativado, quase todo o prejuízo veio da contenção, o que não quer dizer que tenha sido a decisão errada. O caso mostra o custo de não conseguir isolar apenas o que está comprometido quando a fronteira entre IT e OT não está bem desenhada. A pergunta útil para qualquer grupo industrial é se cada fábrica continua a produzir com a ligação ao centro cortada.</p></div>
+</div>
+<aside class="side"><h5>FICHA</h5><dl><div><dt>Empresa</dt><dd>LG Energy Solution</dd></div><div><dt>Deteção</dt><dd>6 de dezembro de 2026</dd></div><div><dt>Impacto</dt><dd>Produção parada; 7 de 15 fábricas retomadas a 7 de dezembro</dd></div><div><dt>Ransomware</dt><dd>Não confirmado</dd></div><div><dt>Vetor e autor</dt><dd>Não confirmado</dd></div><div><dt>Dados e OT</dt><dd>Sem evidência de roubo de dados ou controlo do fabrico, segundo a imprensa</dd></div><div><dt>CVE</dt><dd>Não aplicável</dd></div></dl><h5>FONTES</h5><ul class="links"><li><a href="https://therecord.media/lg-energy-cyberattack-factories" target="_blank" rel="noopener">Consultar The Record<small>7 dez 2026</small></a></li></ul></aside>
+</article>
+<div>
+<h3 class="section-h">Notas curtas</h3>
+<p class="section-d">Regulação e sinais da semana que não justificam um caso completo.</p>
+<div class="mini">
+<article><h4>Reino Unido publica plano nacional de ciberação com proibição proposta de resgates em infraestruturas críticas</h4><p>Segundo a Industrial Cyber, o governo britânico publicou a 9 de dezembro o National Cyber Action Plan, com mais de 40 medidas. Entre elas está a proposta de proibir o pagamento de resgates de ransomware a organismos públicos e a operadores selecionados de infraestruturas críticas, com notificação obrigatória de incidentes e pagamentos para médias e grandes organizações, e a reforma da lei de crimes informáticos. Quase tudo são propostas e consultas, não regras em vigor.</p><ul class="links"><li><a href="https://industrialcyber.co/regulation-standards-and-compliance/uk-unveils-national-cyber-action-plan-to-counter-state-backed-cyberattacks-ransomware-and-emerging-ai-enabled-threats/" target="_blank" rel="noopener">Consultar Industrial Cyber<small>10 dez 2026</small></a></li></ul></article>
+<article><h4>SANS: inquiridos relatam mais entradas por cadeia de fornecimento e por suportes removíveis em OT</h4><p>O relatório da SANS sobre ameaças de IA à segurança OT, apoiado pela OPSWAT e noticiado a 7 de dezembro, indica que a cadeia de fornecimento como vetor inicial subiu de 21 para 30 por cento e os suportes removíveis comprometidos de 15 para 24 por cento face a 2025. Dos que usam ou testam IA no controlo, 26 por cento têm implementações que podem escrever nos sistemas de controlo. São perceções de inquiridos, sem dimensão da amostra no artigo.</p><ul class="links"><li><a href="https://industrialcyber.co/reports/adaptive-malware-supply-chain-compromises-and-removable-media-attacks-expose-ot-security-weaknesses-sans-finds/" target="_blank" rel="noopener">Consultar Industrial Cyber<small>7 dez 2026</small></a></li></ul></article>
+<article><h4>Malware no sistema operativo dos terminais leva portos sul-africanos a declarar força maior</h4><p>Segundo a Red Tiger Security, que cita a Transnet, a Reuters e a BBC, a Transnet Port Terminals encontrou malware a 4 de dezembro no NAVIS, o sistema que gere os terminais de contentores, declarou força maior a 6 de dezembro nos cinco terminais e deu a recuperação por concluída a 7, com reabertura por fases e prioridade aos contentores refrigerados. Não foram divulgados tipo de malware, entrada nem autor, nem há indicação de que gruas ou equipamento de controlo tenham sido atingidos.</p><ul class="links"><li><a href="https://www.redtigersecurity.com/advisory/transnet-port-terminals-cyber-incident" target="_blank" rel="noopener">Consultar Red Tiger Security<small>7 dez 2026</small></a></li></ul></article>
+</div>
+</div>
+<div>
+<h3 class="section-h">Casos em acompanhamento</h3>
+<p class="section-d">Casos que continuam a evoluir. Em cada edição, uma linha diz o que mudou desde a anterior.</p>
+<div class="tracker" role="table" aria-label="Casos em acompanhamento">
+<div class="row head" role="row"><span role="columnheader">Caso</span><span role="columnheader">Tendência</span><span role="columnheader">O que mudou</span></div>
+<div class="row" role="row"><span class="case" role="cell">Ataques ao frio (Danfoss e outros)</span><span class="st up" role="cell">Escalada diplomática</span><p role="cell">Segundo a Euronews de 11 de dezembro, que cita a AFP, os embaixadores dos 27 acordaram a 9 de dezembro avançar com sanções aos responsáveis pelos ataques de 11 e 12 de outubro, com adoção formal prevista no Conselho de Negócios Estrangeiros de 14 de dezembro. A CyberScoop escreveu a 8 de dezembro que os alvos prováveis são três membros do IRGC nomeados no relatório CERTFR-2026-CTI-009, o que não está confirmado. A Dark Reading estimou a 10 de dezembro perdas de cerca de 50 mil euros por mercearia e 200 mil por hipermercado. O estado da correção Danfoss não foi verificado nesta edição. Fontes: <a href="https://cyberscoop.com/eu-cyber-sanctions-iran-irgc-french-supermarket-refrigeration-hacks/" target="_blank" rel="noopener">CyberScoop, 8 dez 2026</a>; <a href="https://parsi.euronews.com/2026/12/11/eu-iran-sanctions-cyberattack-french-supermarket-refrigerators-irgc" target="_blank" rel="noopener">Euronews (persa), 11 dez 2026</a>; <a href="https://www.darkreading.com/cyber-risk/sector-shared-systems-driving-risk" target="_blank" rel="noopener">Dark Reading, 10 dez 2026</a>.</p></div>
+<div class="row" role="row"><span class="case" role="cell">Campanha iraniana contra PLC (CyberAv3ngers e outros)</span><span class="st up" role="cell">A agravar</span><p role="cell">O Reino Unido atribuiu a 9 de dezembro ao Irão a campanha de julho contra dispositivos industriais, e a Dragos publicou no mesmo dia a análise do TURNTAG, sem corroborar ligação ao CyberAv3ngers. Ver o caso <a href="#turntag">TURNTAG</a>.</p></div>
+<div class="row" role="row"><span class="case" role="cell">Node2Shell (Brotli2Shell), CVE-2026-111497</span><span class="st up" role="cell">A alargar-se</span><p role="cell">A 8 de dezembro, a Schneider Electric publicou o aviso SEVD-2026-342-01 com cerca de 20 linhas de produto afetadas, de EcoStruxure Automation Expert e Machine Expert a Plant iT e painéis Pro-face, com CVSS 4.0 de 9.2. Só há correção para EcoSUI WebHMI e para alguns painéis Pro-face; nos restantes está planeada. O aviso não refere exploração. Fonte: <a href="https://download.se.com/files?p_Doc_Ref=SEVD-2026-342-01&amp;p_File_Name=SEVD-2026-342-01.pdf&amp;p_enDocType=Security+and+Safety+Notice" target="_blank" rel="noopener">Aviso Schneider Electric SEVD-2026-342-01, 8 dez 2026</a>.</p></div>
+<div class="row" role="row"><span class="case" role="cell">CODESYS, CVE-2026-127148</span><span class="st same" role="cell">A vigiar</span><p role="cell">Segundo a SecurityWeek de 9 de dezembro, a Schneider Electric publicou um aviso sobre o impacto das falhas CODESYS em vários produtos, que não foi consultado. A publicação da versão 4.24.0.0 para Linux e embebidos, prevista para dezembro, não foi verificada nesta edição.</p></div>
+<div class="row" role="row"><span class="case" role="cell">ABB MNS, gateway sem correção</span><span class="st same" role="cell">Estável</span><p role="cell">Sem verificação nova nesta edição.</p></div>
+<div class="row" role="row"><span class="case" role="cell">Peninsula Energy, Lance</span><span class="st same" role="cell">Estável</span><p role="cell">Sem verificação nova nesta edição.</p></div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <!-- PARTE III -->
+  <section id="parte-3" aria-labelledby="h-p3">
+    <div class="opener">
+      <div class="wrap">
+        <div class="big" aria-hidden="true">III</div>
+        <div>
+          <h2 id="h-p3">Eventos</h2>
+          <p>Feiras, congressos e conferências até 14 de junho de 2027. Na Península Ibérica, tudo o que for relevante para OT, IIoT e indústria alimentar. Na Europa, só os de primeira linha. Datas e recintos verificados nas páginas oficiais a 14 de dezembro de 2026, salvo indicação em contrário no cartão.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="ev-group" id="perto">
+        <h3>Na Península Ibérica</h3>
+        <p>Por ordem cronológica. Não foi confirmado nenhum evento relevante logo depois do horizonte de seis meses.</p>
+        <div class="events">
+<article class="event near" id="ev-meat">
+  <div class="date"><span class="m">FEV 2027</span><span class="d">16</span><span class="to">até 18</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ EM DESTAQUE</span>
+    <h4>Meat Attraction 2027, dentro da Anuga Select Ibérica</h4>
+    <p class="where">IFEMA MADRID, Madrid, Espanha</p>
+    <div class="ev-facts"><span>Organiza <b>IFEMA MADRID e ANICE</b></span><span>Para <b>setor cárnico</b></span><span>Inscrição <b>registo profissional em Pases y entradas</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> A principal feira da indústria da carne na Península, pela primeira vez integrada na Anuga Select Ibérica, com a Koelnmesse como copromotora. É o evento mais diretamente ligado ao abate e à desmancha neste horizonte.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://www.ifema.es/anuga-select-iberica/notas-prensa/meat-attraction-se-reinventa-en-2027" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">MAR 2027</span><span class="d">1</span><span class="to">até 4</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ PENÍNSULA IBÉRICA</span>
+    <h4>MWC Barcelona 2027</h4>
+    <p class="where">Fira Barcelona Gran Via, Barcelona, Espanha</p>
+    <div class="ev-facts"><span>Organiza <b>GSMA</b></span><span>Para <b>telecomunicações e conectividade</b></span><span>Inscrição <b>não confirmado</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> O maior congresso mundial de comunicações móveis. Interessa a quem acompanha 5G privado, IoT celular e conectividade industrial.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://www.gsma.com/get-involved/gsma-membership/gsma_events/gsma-membership-at-mwc-barcelona-2027/" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial (GSMA)</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">MAR 2027</span><span class="d">4</span><span class="to">até 6</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ CIBERSEGURANÇA</span>
+    <h4>RootedCON Madrid 2027</h4>
+    <p class="where">Recinto não confirmado, Madrid, Espanha</p>
+    <div class="ev-facts"><span>Organiza <b>RootedCON</b></span><span>Para <b>profissionais de cibersegurança</b></span><span>Inscrição <b>registo em reg.rootedcon.com</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> 17.ª edição do maior congresso técnico de cibersegurança em Espanha. É generalista, não dedicado a OT, e a página oficial não indica o recinto.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://rootedcon.com/index" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">MAR 2027</span><span class="d">31</span><span class="to">até 2 abr</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ PENÍNSULA IBÉRICA</span>
+    <h4>Advanced Factories 2027 e Industry 4.0 Congress</h4>
+    <p class="where">Fira Barcelona Gran Via, Barcelona, Espanha</p>
+    <div class="ev-facts"><span>Organiza <b>não confirmado</b></span><span>Para <b>indústria, automação e robótica</b></span><span>Inscrição <b>não confirmado</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> Exposição e congresso anual de automação, robótica, IA industrial e cibersegurança. A página do congresso tem por agora só a chamada a oradores.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://www.advancedfactories.com/en/congress/" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial (cabeçalho do site)</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">ABR 2027</span><span class="d">5</span><span class="to">até 7</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ INDÚSTRIA ALIMENTAR</span>
+    <h4>SAGALEXPO 2027, Feira de Exportação Sabores de Portugal</h4>
+    <p class="where">FIL, Parque das Nações, Lisboa, Portugal</p>
+    <div class="ev-facts"><span>Organiza <b>Exposalão</b></span><span>Para <b>profissionais do setor alimentar</b></span><span>Inscrição <b>acreditação prévia obrigatória</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> Feira de exportação de alimentos e bebidas portugueses, só para profissionais acreditados. Aberta das 9h00 às 18h00, e até às 16h00 a 7 de abril.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://exposalao.pt/en/visitar/sagal_expo/lisboa2027" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">ABR 2027</span><span class="d">20</span><span class="to">até 22</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ INDÚSTRIA ALIMENTAR</span>
+    <h4>Seafood Expo Global e Seafood Processing Global 2027</h4>
+    <p class="where">Fira Barcelona Gran Via, Barcelona, Espanha</p>
+    <div class="ev-facts"><span>Organiza <b>Diversified Communications (indicado no rodapé do site)</b></span><span>Para <b>compradores e indústria de transformação do pescado</b></span><span>Inscrição <b>registo aberto no site oficial</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> A feira mundial dos produtos do mar. O espaço Seafood Processing Global reúne equipamento de processamento, automação e tecnologia para a transformação alimentar.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://www.seafoodexpo.com/global/" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">ABR 2027</span><span class="d">22</span><span class="to">até 24</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ PORTUGAL</span>
+    <h4>Tektónica 2027</h4>
+    <p class="where">FIL, Parque das Nações, Lisboa, Portugal</p>
+    <div class="ev-facts"><span>Organiza <b>FIL</b></span><span>Para <b>engenharia, construção e instalações</b></span><span>Inscrição <b>registo profissional na Business FIL</b></span><span>Custo <b>não confirmado para 2027</b></span></div>
+    <p><b>Sobre:</b> 29.ª edição da feira de construção, com novas áreas Smart Building e eficiência energética. Relevante para quem gere automação de edifícios e energia em instalações industriais.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://tektonica.fil.pt/" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">ABR 2027</span><span class="d">28</span><span class="to">até 29</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ PORTO</span>
+    <h4>Empack e Logistics &amp; Automation Porto 2027</h4>
+    <p class="where">Exponor, Matosinhos, Portugal (página no site da Exponor)</p>
+    <div class="ev-facts"><span>Organiza <b>Easyfairs, segundo a marca do evento; não confirmado</b></span><span>Para <b>embalagem, intralogística e automação</b></span><span>Inscrição <b>gratuita, a abrir em breve</b></span><span>Custo <b>gratuito para visitantes</b></span></div>
+    <p><b>Sobre:</b> Feira de embalagem, logística e automação no Grande Porto. A página oficial anuncia a edição de 2027 num endereço que ainda tem 2026 e não nomeia o recinto.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://exponor.pt/en/calendario/empack-2026/" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">MAI 2027</span><span class="d">4</span><span class="to">até 6</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ PORTUGAL</span>
+    <h4>Portugal Smart Cities Summit 2027</h4>
+    <p class="where">FIL, Parque das Nações, Lisboa, Portugal</p>
+    <div class="ev-facts"><span>Organiza <b>FIL e Fundação AIP</b></span><span>Para <b>municípios, empresas e startups</b></span><span>Inscrição <b>registo profissional na Business FIL</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> Cimeira de cidades inteligentes, com uma área CONNECT para dados e plataformas e uma nova área BUILD. Interessa pela ligação entre energia, dados e infraestrutura.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://portugalsmartcities.fil.pt/" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">MAI 2027</span><span class="d">4</span><span class="to">até 7</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ PENÍNSULA IBÉRICA</span>
+    <h4>Hispack 2027</h4>
+    <p class="where">Fira Barcelona Gran Via, Barcelona, Espanha</p>
+    <div class="ev-facts"><span>Organiza <b>Fira de Barcelona</b></span><span>Para <b>embalagem, processo e automação</b></span><span>Inscrição <b>não confirmado</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> 20.ª edição da feira de embalagem, com maquinaria de processo e embalagem, rotulagem, logística, robótica e automação, em simultâneo com a Graphispag.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://www.hispack.com/en/press-release/hispack_s011/hispack-to-mark-its-20th-edition-in-2027-by-enhancing-the-transformative-power-of-packaging/" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">MAI 2027</span><span class="d">26</span><span class="to">até 27</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ INDÚSTRIA ALIMENTAR</span>
+    <h4>Food 4 Future, Expo FoodTech 2027</h4>
+    <p class="where">BEC, Bilbao Exhibition Centre, Barakaldo (Bilbau), Espanha</p>
+    <div class="ev-facts"><span>Organiza <b>não confirmado</b></span><span>Para <b>tecnologia para a indústria alimentar</b></span><span>Inscrição <b>não confirmado</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> Feira e congresso de tecnologia para a indústria alimentar, com automação, digitalização e IA aplicadas à produção. As datas surgem numa página do site oficial dedicada a edições anteriores.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://expofoodtech.com/f4f-show/past-editions" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial (site do evento)</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">JUN 2027</span><span class="d">1</span><span class="to">até 4</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ PORTO</span>
+    <h4>EMAF 2027</h4>
+    <p class="where">Exponor, Matosinhos, Portugal</p>
+    <div class="ev-facts"><span>Organiza <b>Exponor</b></span><span>Para <b>indústria transformadora</b></span><span>Inscrição <b>bilheteira no site oficial</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> A maior feira portuguesa de máquinas, equipamentos e serviços para a indústria, com robótica, automação e Indústria 4.0. A página oficial indica 1 a 4 de junho de 2027, mas ainda mostra noutras secções datas de 27 a 30 de maio.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://exponor.pt/en/emaf/" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event near">
+  <div class="date"><span class="m">JUN 2027</span><span class="d">9</span><span class="to">até 11</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ PENÍNSULA IBÉRICA</span>
+    <h4>Logistics Innovation Show 2027 (antigo SIL Barcelona)</h4>
+    <p class="where">Barcelona, Espanha; recinto Gran Via segundo a imprensa</p>
+    <div class="ev-facts"><span>Organiza <b>Consorci de la Zona Franca de Barcelona</b></span><span>Para <b>logística e automação da cadeia de abastecimento</b></span><span>Inscrição <b>não confirmado</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> 29.ª edição do antigo SIL, agora com o nome Logistics Innovation Show. O dossiê de imprensa oficial indica só as datas e a cidade.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn gold" href="https://files.silbcn.com/press/44_en.pdf" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial (dossiê de imprensa)</span>
+  </div>
+</article>
+        </div>
+        <p class="horizon"><span class="hz-label">AINDA SEM DATA</span><span class="hz-text">C-DAYS 2027, do CNCS, e CyberIndustry Congress, em Bilbau, dedicado à segurança OT, ainda não têm data anunciada. As edições de 2026 decorreram em junho.</span><a href="https://digital.gov.pt/en/noticias/c-days-2026-debate-ciberseguranca-e-soberania-digital-no-porto" target="_blank" rel="noopener">C-DAYS 2026</a> <a href="https://www.tecnalia.com/en/agenda/cyberindustry-congress-2026" target="_blank" rel="noopener">CyberIndustry 2026</a></p>
+      </div>
+      <div class="ev-group" id="europa">
+        <h3>Europa</h3>
+        <p>Só eventos de primeira linha ou com ligação direta a OT e IIoT.</p>
+        <div class="events">
+<article class="event">
+  <div class="date"><span class="m">FEV 2027</span><span class="d">3</span><span class="to">até 4</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    
+    <h4>IoT Tech Expo Global 2027</h4>
+    <p class="where">Olympia, Londres, Reino Unido (recinto ainda indicado como a confirmar)</p>
+    <div class="ev-facts"><span>Organiza <b>TechForge</b></span><span>Para <b>IoT empresarial e industrial</b></span><span>Inscrição <b>bilhetes no site do evento</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> Exposição e conferência de IoT, das 8h00 de 3 de fevereiro às 17h00 de 4 de fevereiro.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn" href="https://iottechnews.com/events/iot-tech-expo-global-2027" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Página do organizador</span>
+  </div>
+</article>
+<article class="event">
+  <div class="date"><span class="m">FEV 2027</span><span class="d">9</span><span class="to">até 10</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ SEGURANÇA OT</span>
+    <h4>ManuSec Europe 2027</h4>
+    <p class="where">Munich Marriott Hotel City West, Munique, Alemanha</p>
+    <div class="ev-facts"><span>Organiza <b>QG Media</b></span><span>Para <b>responsáveis de segurança OT e direção de fábrica</b></span><span>Inscrição <b>registo no site oficial</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> Conferência dedicada à cibersegurança na indústria transformadora, a mais específica de OT neste horizonte.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn" href="https://europe.manusecevent.com/" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event" id="ev-anuga">
+  <div class="date"><span class="m">FEV 2027</span><span class="d">23</span><span class="to">até 26</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    <span class="star">★ INDÚSTRIA ALIMENTAR</span>
+    <h4>Anuga FoodTec 2027</h4>
+    <p class="where">Koelnmesse, Colónia, Alemanha</p>
+    <div class="ev-facts"><span>Organiza <b>Koelnmesse</b></span><span>Para <b>tecnologia alimentar e de bebidas</b></span><span>Inscrição <b>bilheteira no site oficial</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> A feira internacional de tecnologia para a indústria alimentar, com automação, digitalização, energia, processo, embalagem e segurança alimentar. Aberta das 9h00 às 18h00, e até às 16h00 a 26 de fevereiro.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn" href="https://anugafoodtec.com/trade-fair/anuga-foodtec/dates-opening-hours" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event">
+  <div class="date"><span class="m">MAR 2027</span><span class="d">16</span><span class="to">até 18</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    
+    <h4>embedded world Exhibition &amp; Conference 2027</h4>
+    <p class="where">Exhibition Centre Nuremberg, Nuremberga, Alemanha</p>
+    <div class="ev-facts"><span>Organiza <b>NürnbergMesse</b></span><span>Para <b>sistemas embebidos e edge</b></span><span>Inscrição <b>não confirmado</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> Referência europeia em sistemas embebidos, com forte presença de edge AI, segurança embebida e componentes IIoT.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn" href="https://www.embedded-world.de/en/press/press-releases/2026/03/embedded-world-2026-closing-report" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial (relatório final de 2026)</span>
+  </div>
+</article>
+<article class="event">
+  <div class="date"><span class="m">ABR 2027</span><span class="d">5</span><span class="to">até 8</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    
+    <h4>HANNOVER MESSE 2027</h4>
+    <p class="where">Recinto de exposições de Hanôver, Alemanha</p>
+    <div class="ev-facts"><span>Organiza <b>Deutsche Messe</b></span><span>Para <b>indústria, automação e energia</b></span><span>Inscrição <b>não confirmado</b></span><span>Custo <b>não confirmado</b></span></div>
+    <p><b>Sobre:</b> A maior feira industrial do mundo, de segunda a quinta-feira, das 9h00 às 18h00.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn" href="https://www.hannovermesse.de/en/for-visitors/opening-hours/" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+<article class="event">
+  <div class="date"><span class="m">MAI 2027</span><span class="d">25</span><span class="to">até 27</span><span class="fmt">PRESENCIAL</span></div>
+  <div class="ev-body">
+    
+    <h4>SPS Italia 2027</h4>
+    <p class="where">Fiere di Parma, Parma, Itália</p>
+    <div class="ev-facts"><span>Organiza <b>Messe Frankfurt Italia</b></span><span>Para <b>automação industrial e indústria digital</b></span><span>Inscrição <b>registo de visitante profissional</b></span><span>Custo <b>gratuito para visitantes profissionais</b></span></div>
+    <p><b>Sobre:</b> 15.ª edição da feira italiana de automação, das 9h30 às 18h00. O cabeçalho da página ainda mostra a edição de 2026.</p>
+  </div>
+  <div class="ev-cta">
+    <a class="btn" href="https://spsitalia.it.messefrankfurt.com/parma/en/visit-sps-italia.html" target="_blank" rel="noopener">Ver evento</a>
+    <span class="ev-note">Fonte oficial</span>
+  </div>
+</article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="check closing" aria-labelledby="h-end">
+      <h2 id="h-end">Obrigado por ler</h2>
+      <p>Se esta edição lhe foi útil, partilhe-a com quem trabalha em tecnologia, indústria ou segurança. Todas as semanas há uma nova edição, e as anteriores ficam disponíveis na <a href="index.html">página do Radar</a>.</p>
+      <a class="li-btn" href="https://www.linkedin.com/in/brenocarneiro/" target="_blank" rel="noopener"><img src="linkedin.png" alt="" width="24" height="20" style="display:block" onerror="this.remove()">Breno Carneiro no LinkedIn</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Radar OT &amp; IIoT</b>, por Breno Carneiro. As opiniões são do autor e não representam nenhuma organização.</span>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var bar=document.querySelector('.progress');
+  var links=[].slice.call(document.querySelectorAll('.bar nav a'));
+  var secs=links.map(function(a){return document.getElementById(a.dataset.sec);});
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    var cur=-1;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<120) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on',i===cur); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+<script data-goatcounter="https://radarot.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
